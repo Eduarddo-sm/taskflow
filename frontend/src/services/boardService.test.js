@@ -133,40 +133,57 @@ test("Verificar parâmetros da requisição", async () => {
 });
 
 
-function funcaoA(){
-  return 10;
-}
+// function funcaoA(){
+//   return 10;
+// }
 
-async function funcaoB(){
-  return 10
-}
+// async function funcaoB(){
+//   return 10
+// }
 
-test("treino", async()=>{
+// test("treino", async()=>{
 
-const resultadoA = vi.fn().mockReturnValue(10);
-const resultadoB = vi.fn().mockResolvedValue(10);
+// const resultadoA = vi.fn().mockReturnValue(10);
+// const resultadoB = vi.fn().mockResolvedValue(10);
 
 
-expect(resultadoA()).toBe(10);
-await expect(resultadoB()).resolves.toBe(10);
-//await expect(resultadoA()).resolves.toBe(10);
+// expect(resultadoA()).toBe(10);
+// await expect(resultadoB()).resolves.toBe(10);
+// //await expect(resultadoA()).resolves.toBe(10);
+
+// })
+
+test.each([[""], [" "], [123], [null], [undefined], [{}], [[]]])("Os tipos de entradas que devem ser invalidos", async (tipo) =>{
+
+//Arrange
+const boardId = tipo;
+const token = "token-134";
+
+const fetchSimulado = vi.fn();
+
+vi.stubGlobal("fetch", fetchSimulado);
+
+
+//Act Assert
+await expect(boardService(boardId, token)).rejects.toThrow("BoardId inválido");
+expect(fetchSimulado).not.toHaveBeenCalled();
+
 
 })
 
-
-test("Deve rejeitar quando o BoardId for inválido", async()=>{
-
+test.each([[""], [" "], [123], [null], [undefined], [{}], [[]]])("Validação dos tipos do token", async(tipo)=>{
 
   //Arrange
-  const boardId = "";
-  const token = "token-123";
+  const boardId= "boardId-123";
+  const token = tipo;
 
   const fetchSimulado = vi.fn();
 
   vi.stubGlobal("fetch", fetchSimulado);
 
   //Act + Assert
-  await(boardService(boardId, token)).rejects.toBe("BoardId inválido");
+  await expect(boardService(boardId, token)).rejects.toThrow("Token inválido");
   expect(fetchSimulado).not.toHaveBeenCalled();
+
 
 })
