@@ -5,6 +5,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+
+//Teste de GET do board 2
 test("BoardService retorno de dados de um board", async () => {
   //Arrange
   const boardId = "board-123";
@@ -41,6 +43,8 @@ test("BoardService retorno de dados de um board", async () => {
   expect(dados).toEqual(boardSimulado);
 });
 
+
+//Teste do GET do board
 test("Lançar erro quando o board não for encontrado", async () => {
   //Arrange
   const boardId = "board-inexistente";
@@ -65,6 +69,7 @@ test("Lançar erro quando o board não for encontrado", async () => {
   expect(fetchSimulado).toHaveBeenCalledOnce();
 });
 
+//Teste de json
 test("json inválido", async () => {
   const jsonSimulado = vi
     .fn()
@@ -85,6 +90,8 @@ test("json inválido", async () => {
   expect(jsonSimulado).toHaveBeenCalledOnce();
 });
 
+
+//Teste de Conexão
 test("Lançar erro quando houver falha de conexão", async () => {
   //Arrange
   const boardId = "board-123";
@@ -103,6 +110,7 @@ test("Lançar erro quando houver falha de conexão", async () => {
   expect(fetchSimulado).toHaveBeenCalledOnce();
 });
 
+//Teste de Parâmetros da Requisição
 test("Verificar parâmetros da requisição", async () => {
   //Arrange
   const boardId = "boardId-123";
@@ -132,27 +140,7 @@ test("Verificar parâmetros da requisição", async () => {
   );
 });
 
-
-// function funcaoA(){
-//   return 10;
-// }
-
-// async function funcaoB(){
-//   return 10
-// }
-
-// test("treino", async()=>{
-
-// const resultadoA = vi.fn().mockReturnValue(10);
-// const resultadoB = vi.fn().mockResolvedValue(10);
-
-
-// expect(resultadoA()).toBe(10);
-// await expect(resultadoB()).resolves.toBe(10);
-// //await expect(resultadoA()).resolves.toBe(10);
-
-// })
-
+//Hard testing dos tipos de dados do parâmetro de requisição
 test.each([[""], [" "], [123], [null], [undefined], [{}], [[]]])("Os tipos de entradas que devem ser invalidos", async (tipo) =>{
 
 //Arrange
@@ -171,6 +159,7 @@ expect(fetchSimulado).not.toHaveBeenCalled();
 
 })
 
+//Hard testing dos tipos de dados do parâmetro de requisição
 test.each([[""], [" "], [123], [null], [undefined], [{}], [[]]])("Validação dos tipos do token", async(tipo)=>{
 
   //Arrange
@@ -187,3 +176,4 @@ test.each([[""], [" "], [123], [null], [undefined], [{}], [[]]])("Validação do
 
 
 })
+
