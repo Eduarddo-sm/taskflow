@@ -130,11 +130,16 @@ test("LG03: Deve enviar corretamente os parâmetros HTTP", async () => {
 });
 
 //Trocar o componente para não acusar erro de requisição
-vi.mock("./BoardsPage.jsx", ()=> ({
-    default: function BoardsPageSimulado(){
-        return <h1>Página de Boards</h1>
-    }
-}))
+vi.mock("./BoardsPage.jsx", () => ({
+  default: function BoardsPageSimulado({ token }) {
+    return (
+      <>
+        <h1>Página de Boards</h1>
+        <p>{token}</p>
+      </>
+    );
+  },
+}));
 
 // LG04	Login bem-sucedido
 test("LG04: Deve efetuar login com sucesso", async () => {
@@ -142,13 +147,13 @@ test("LG04: Deve efetuar login com sucesso", async () => {
   const usuario = userEvent.setup();
   const jsonSimulado = vi.fn().mockResolvedValue({
     response: {
-        token: "token-123"
-    }
+      token: "token-123",
+    },
   });
   const fetchSimulado = vi.fn().mockResolvedValue({
     ok: true,
     status: 200,
-    json: jsonSimulado
+    json: jsonSimulado,
   });
 
   vi.stubGlobal("fetch", fetchSimulado);
@@ -170,12 +175,12 @@ test("LG04: Deve efetuar login com sucesso", async () => {
   expect(inputPassword).toHaveValue("");
 
   //Act
-  await usuario.type(inputEmail, "eduardosilvamesquita@gmail.com");
-  await usuario.type(inputPassword, "12332120");
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123");
 
   //Assert
-  expect(inputEmail).toHaveValue("eduardosilvamesquita@gmail.com");
-  expect(inputPassword).toHaveValue("12332120");
+  expect(inputEmail).toHaveValue("test@gmail.com");
+  expect(inputPassword).toHaveValue("123");
   expect(fetchSimulado).not.toHaveBeenCalled();
 
   //Act
@@ -183,11 +188,174 @@ test("LG04: Deve efetuar login com sucesso", async () => {
 
   //Assert
   expect(fetchSimulado).toHaveBeenCalledOnce();
+  expect(jsonSimulado).toHaveBeenCalledOnce();
 });
 
 // LG05	Renderização do BoardsPage após login
+test("LG05: Deve renderizar BoardsPage após o login", async () => {
+  //Arrange
+  const usuario = userEvent.setup();
+  const jsonSimulado = vi.fn().mockResolvedValue({
+    response: {
+      token: "token-123",
+    },
+  });
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: jsonSimulado,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  render(<LoginPage />);
+
+  const inputEmail = screen.getByRole("textbox", {
+    name: "Email",
+  });
+  const inputPassword = screen.getByLabelText(/password/i);
+  const button = screen.getByRole("button", {
+    name: "Entrar",
+  });
+
+  //Act
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123321");
+  await usuario.click(button);
+
+  //Assert
+  expect(fetchSimulado).toHaveBeenCalledOnce();
+  expect(jsonSimulado).toHaveBeenCalledOnce();
+
+  //Arrange
+  const title = await screen.findByRole("heading", {
+    name: "Página de Boards",
+    level: 1,
+  });
+
+  // Assert - Renderização do BoardPages
+  expect(title).toBeInTheDocument();
+
+  //Assert- Desmontagem do formulário
+  expect(
+    screen.queryByRole("button", {
+      name: "Entrar",
+    }),
+  ).not.toBeInTheDocument();
+});
+
 // LG06	Recebimento do token pelo BoardsPage
+test("LG06: Recebimento do token pelo BoardsPage", async () => {
+  //Arrange
+  const usuario = userEvent.setup();
+  const jsonSimulado = vi.fn().mockResolvedValue({
+    response: {
+      token: "token-123",
+    },
+  });
+
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: jsonSimulado,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  render(<LoginPage />);
+
+  const inputEmail = screen.getByRole("textbox", {
+    name: "Email",
+  });
+  const inputPassword = screen.getByLabelText(/password/i);
+  const button = screen.getByRole("button", {
+    name: "Entrar",
+  });
+
+  //Act
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123321");
+  await usuario.click(button);
+
+  //Assert
+  expect(fetchSimulado).toHaveBeenCalledOnce();
+  expect(jsonSimulado).toHaveBeenCalledOnce();
+
+  //Arrange
+  const token = await screen.getByRole("paragraph");
+
+  // Assert - Recebimento
+  expect(token).toHaveTextContent(/^token-123$/);
+});
+
 // LG07	Erro HTTP na autenticação
+test("LG07: Deve dar erro http na autenticação", async () => {
+  //Arrange
+  const usuario = userEvent.setup();
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 404,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  render(<LoginPage />);
+
+  //Act
+  const inputEmail = screen.getByRole("textbox", {
+    name: "Email",
+  });
+  const inputPassword = screen.getByLabelText(/password/i);
+  const button = screen.getByRole("button", {
+    name: "Entrar",
+  });
+
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123321");
+  await usuario.click(button);
+
+  //Assert
+  expect(fetchSimulado).toHaveBeenCalledOnce();
+
+  //Arrange
+  const mensagem = await screen.findByText("Falha ao fazer login");
+
+  expect(mensagem).toBeInTheDocument();
+});
+
 // LG08	Falha de conexão
+test("LG08: Deve dar falha na conexão", async () => {
+  //Arrange
+  const usuario = userEvent.setup();
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 500,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  render(<LoginPage />);
+
+  //Act
+  const inputEmail = screen.getByRole("textbox", {
+    name: "Email",
+  });
+  const inputPassword = screen.getByLabelText(/password/i);
+  const button = screen.getByRole("button", {
+    name: "Entrar",
+  });
+
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123321");
+  await usuario.click(button);
+
+  //Assert
+  expect(fetchSimulado).toHaveBeenCalledOnce();
+
+  //Arrange
+  const mensagem = await screen.findByText("Falha ao fazer login");
+
+  expect(mensagem).toBeInTheDocument();
+});
 // LG09	Falha na interpretação do JSON
 // LG10	Permanência no formulário após uma falha
