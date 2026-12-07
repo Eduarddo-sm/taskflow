@@ -26,6 +26,71 @@ function localizarElementosLogin() {
   };
 }
 
+async function preencherCredenciais(
+  usuario,
+  inputEmail,
+  inputPassword,
+  email = "test@gmail.com",
+  password = "123321",
+) {
+  await usuario.type(inputEmail, email);
+  await usuario.type(inputPassword, password);
+}
+
+function simularLoginSucesso(token = "token-123") {
+  const jsonSimulado = vi.fn().mockResolvedValue({
+    response: {
+      token,
+    },
+  });
+
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: jsonSimulado,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  return {fetchSimulado, jsonSimulado}
+}
+
+function simularErroHTTP(status = 401){
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: false,
+    status,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  return fetchSimulado;
+}
+
+function simularFalhaConexao(mensagem = "Falha de conexão"){
+  const fetchSimulado = vi
+    .fn()
+    .mockRejectedValue(new Error(mensagem));
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  return fetchSimulado;
+}
+
+function simularJSONInvalido(mensagem = "JSON inválido"){
+  const jsonSimulado = vi
+    .fn()
+    .mockRejectedValue(new SyntaxError(mensagem));
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: jsonSimulado,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  return {fetchSimulado, jsonSimulado}
+}
+
 //LG01	Renderização inicial do formulário
 test("LG01: Deve renderizar o formulário de login", () => {
   //Arrange + Act
@@ -64,8 +129,13 @@ test("LG02: Deve preencher as credenciais", async () => {
   expect(fetchSimulado).not.toHaveBeenCalled();
 
   //Act
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   //
   //Assert - Estado Atualizado
   expect(inputEmail).toHaveValue("test@gmail.com");
@@ -93,8 +163,13 @@ test("LG03: Deve enviar corretamente os parâmetros HTTP", async () => {
   expect(inputPassword).toHaveValue("");
 
   //Act
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
 
   //Assert - Estado Atualizado
   expect(inputEmail).toHaveValue("test@gmail.com");
@@ -142,18 +217,7 @@ vi.mock("./BoardsPage.jsx", () => ({
 test("LG04: Deve efetuar login com sucesso", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const jsonSimulado = vi.fn().mockResolvedValue({
-    response: {
-      token: "token-123",
-    },
-  });
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    json: jsonSimulado,
-  });
-
-  vi.stubGlobal("fetch", fetchSimulado);
+  const {fetchSimulado, jsonSimulado} = simularLoginSucesso();
 
   render(<LoginPage />);
 
@@ -165,12 +229,17 @@ test("LG04: Deve efetuar login com sucesso", async () => {
   expect(inputPassword).toHaveValue("");
 
   //Act
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
 
   //Assert
   expect(inputEmail).toHaveValue("test@gmail.com");
-  expect(inputPassword).toHaveValue("123");
+  expect(inputPassword).toHaveValue("123321");
   expect(fetchSimulado).not.toHaveBeenCalled();
 
   //Act
@@ -185,26 +254,21 @@ test("LG04: Deve efetuar login com sucesso", async () => {
 test("LG05: Deve renderizar BoardsPage após o login", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const jsonSimulado = vi.fn().mockResolvedValue({
-    response: {
-      token: "token-123",
-    },
-  });
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    json: jsonSimulado,
-  });
+  const {fetchSimulado, jsonSimulado} = simularLoginSucesso();
 
-  vi.stubGlobal("fetch", fetchSimulado);
 
   render(<LoginPage />);
 
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   //Act
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   await usuario.click(button);
 
   //Assert
@@ -232,27 +296,20 @@ test("LG05: Deve renderizar BoardsPage após o login", async () => {
 test("LG06: Recebimento do token pelo BoardsPage", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const jsonSimulado = vi.fn().mockResolvedValue({
-    response: {
-      token: "token-123",
-    },
-  });
-
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    json: jsonSimulado,
-  });
-
-  vi.stubGlobal("fetch", fetchSimulado);
+  const {fetchSimulado, jsonSimulado} = simularLoginSucesso();
 
   render(<LoginPage />);
 
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   //Act
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   await usuario.click(button);
 
   //Assert
@@ -270,20 +327,20 @@ test("LG06: Recebimento do token pelo BoardsPage", async () => {
 test("LG07: Deve dar erro http na autenticação", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: false,
-    status: 404,
-  });
-
-  vi.stubGlobal("fetch", fetchSimulado);
+  const fetchSimulado = simularErroHTTP(404);
 
   render(<LoginPage />);
 
   //Act
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   await usuario.click(button);
 
   //Assert
@@ -299,19 +356,20 @@ test("LG07: Deve dar erro http na autenticação", async () => {
 test("LG08: Deve dar falha na conexão", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const fetchSimulado = vi
-    .fn()
-    .mockRejectedValue(new Error("Falha de conexão"));
-
-  vi.stubGlobal("fetch", fetchSimulado);
+  const fetchSimulado = simularFalhaConexao("Falha de conexão");
 
   render(<LoginPage />);
 
   //Act
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   await usuario.click(button);
 
   //Assert
@@ -326,24 +384,20 @@ test("LG08: Deve dar falha na conexão", async () => {
 test("LG09, Deve causar falha na interpretação do JSON", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const jsonSimulado = vi
-    .fn()
-    .mockRejectedValue(new SyntaxError("JSON inválido"));
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    json: jsonSimulado,
-  });
-
-  vi.stubGlobal("fetch", fetchSimulado);
+  const {jsonSimulado, fetchSimulado} = simularJSONInvalido("JSON inválido");
 
   render(<LoginPage />);
 
   //Act
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   await usuario.click(button);
 
   //Assert
@@ -360,20 +414,20 @@ test("LG09, Deve causar falha na interpretação do JSON", async () => {
 test("LG10: Deve parmanecer na tela de login após uma falha de autenticação", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: false,
-    status: 401,
-  });
-
-  vi.stubGlobal("fetch", fetchSimulado);
+  const fetchSimulado = simularErroHTTP(401);
 
   render(<LoginPage />);
 
   //Act
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
-  await usuario.type(inputEmail, "test@gmail.com");
-  await usuario.type(inputPassword, "123321");
+  await preencherCredenciais(
+    usuario,
+    inputEmail,
+    inputPassword,
+    "test@gmail.com",
+    "123321",
+  );
   await usuario.click(button);
 
   //Assert - Verificação de Mensagem de Falha de Login
