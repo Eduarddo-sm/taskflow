@@ -14,6 +14,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+function localizarElementosLogin() {
+  return {
+    inputEmail: screen.getByRole("textbox", {
+      name: "Email",
+    }),
+    inputPassword: screen.getByLabelText(/password/i),
+    button: screen.getByRole("button", {
+      name: "Entrar",
+    }),
+  };
+}
+
 //LG01	Renderização inicial do formulário
 test("LG01: Deve renderizar o formulário de login", () => {
   //Arrange + Act
@@ -25,13 +37,8 @@ test("LG01: Deve renderizar o formulário de login", () => {
     name: "TaskFlow",
     level: 1,
   });
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   expect(title).toBeInTheDocument();
   expect(inputEmail).toBeInTheDocument();
@@ -49,10 +56,7 @@ test("LG02: Deve preencher as credenciais", async () => {
 
   render(<LoginPage />);
 
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
+  const { inputEmail, inputPassword } = localizarElementosLogin();
 
   //Assert - Estado Inicial
   expect(inputEmail).toHaveValue("");
@@ -82,14 +86,7 @@ test("LG03: Deve enviar corretamente os parâmetros HTTP", async () => {
 
   render(<LoginPage />);
 
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   //Assert - Estado Inicial
   expect(inputEmail).toHaveValue("");
@@ -161,14 +158,7 @@ test("LG04: Deve efetuar login com sucesso", async () => {
   render(<LoginPage />);
 
   //Act
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   //Assert
   expect(inputEmail).toHaveValue("");
@@ -210,13 +200,7 @@ test("LG05: Deve renderizar BoardsPage após o login", async () => {
 
   render(<LoginPage />);
 
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   //Act
   await usuario.type(inputEmail, "test@gmail.com");
@@ -264,13 +248,7 @@ test("LG06: Recebimento do token pelo BoardsPage", async () => {
 
   render(<LoginPage />);
 
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   //Act
   await usuario.type(inputEmail, "test@gmail.com");
@@ -302,13 +280,7 @@ test("LG07: Deve dar erro http na autenticação", async () => {
   render(<LoginPage />);
 
   //Act
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   await usuario.type(inputEmail, "test@gmail.com");
   await usuario.type(inputPassword, "123321");
@@ -327,23 +299,16 @@ test("LG07: Deve dar erro http na autenticação", async () => {
 test("LG08: Deve dar falha na conexão", async () => {
   //Arrange
   const usuario = userEvent.setup();
-  const fetchSimulado = vi.fn().mockResolvedValue({
-    ok: false,
-    status: 500,
-  });
+  const fetchSimulado = vi
+    .fn()
+    .mockRejectedValue(new Error("Falha de conexão"));
 
   vi.stubGlobal("fetch", fetchSimulado);
 
   render(<LoginPage />);
 
   //Act
-  const inputEmail = screen.getByRole("textbox", {
-    name: "Email",
-  });
-  const inputPassword = screen.getByLabelText(/password/i);
-  const button = screen.getByRole("button", {
-    name: "Entrar",
-  });
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
 
   await usuario.type(inputEmail, "test@gmail.com");
   await usuario.type(inputPassword, "123321");
@@ -353,9 +318,77 @@ test("LG08: Deve dar falha na conexão", async () => {
   expect(fetchSimulado).toHaveBeenCalledOnce();
 
   //Arrange
-  const mensagem = await screen.findByText("Falha ao fazer login");
+  const mensagem = await screen.findByText("Falha de conexão");
 
   expect(mensagem).toBeInTheDocument();
 });
 // LG09	Falha na interpretação do JSON
+test("LG09, Deve causar falha na interpretação do JSON", async () => {
+  //Arrange
+  const usuario = userEvent.setup();
+  const jsonSimulado = vi
+    .fn()
+    .mockRejectedValue(new SyntaxError("JSON inválido"));
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: jsonSimulado,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  render(<LoginPage />);
+
+  //Act
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
+
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123321");
+  await usuario.click(button);
+
+  //Assert
+  expect(fetchSimulado).toHaveBeenCalledOnce();
+  expect(jsonSimulado).toHaveBeenCalledOnce();
+
+  //Arrange
+  const mensagem = await screen.findByText("JSON inválido");
+
+  //Assert
+  expect(mensagem).toBeInTheDocument();
+});
 // LG10	Permanência no formulário após uma falha
+test("LG10: Deve parmanecer na tela de login após uma falha de autenticação", async () => {
+  //Arrange
+  const usuario = userEvent.setup();
+  const fetchSimulado = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 401,
+  });
+
+  vi.stubGlobal("fetch", fetchSimulado);
+
+  render(<LoginPage />);
+
+  //Act
+  const { inputEmail, inputPassword, button } = localizarElementosLogin();
+
+  await usuario.type(inputEmail, "test@gmail.com");
+  await usuario.type(inputPassword, "123321");
+  await usuario.click(button);
+
+  //Assert - Verificação de Mensagem de Falha de Login
+
+  await screen.findByText("Falha ao fazer login");
+  expect(fetchSimulado).toHaveBeenCalledOnce();
+
+  //Assert - Verificação de Renderização de Componentes
+
+  expect(inputEmail).toBeInTheDocument();
+  expect(inputPassword).toBeInTheDocument();
+
+  //Assert verificação das credenciais preservadas
+  expect(inputEmail).toHaveValue("test@gmail.com");
+  expect(inputPassword).toHaveValue("123321");
+  expect(button).toBeInTheDocument();
+  expect(button).toBeEnabled();
+});
