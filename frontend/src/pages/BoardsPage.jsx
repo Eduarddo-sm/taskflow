@@ -20,6 +20,7 @@ function BoardsPage({ token }) {
 
       const dados = await response.json();
 
+      
       setBoards(dados);
     } catch (error) {
       console.log(error);

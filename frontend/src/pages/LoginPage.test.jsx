@@ -7,8 +7,6 @@ import { useState } from "react";
 
 import LoginPage from "./LoginPage.jsx";
 
-//ID	Cenário	Status
-
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -96,15 +94,16 @@ test("LG01: Deve renderizar o formulário de login", () => {
   //Arrange + Act
   render(<LoginPage />);
 
-  //Assert
-
+  
   const title = screen.getByRole("heading", {
     name: "TaskFlow",
     level: 1,
   });
-
+  
   const { inputEmail, inputPassword, button } = localizarElementosLogin();
-
+  
+  //Assert
+  
   expect(title).toBeInTheDocument();
   expect(inputEmail).toBeInTheDocument();
   expect(inputPassword).toBeInTheDocument();
