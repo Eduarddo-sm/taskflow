@@ -1,0 +1,68 @@
+:root {
+
+    /* Cores de identidade */
+    --violet-500: #635BDB;
+    --violet-600: #5148C5;
+
+    /* Cores neutras */
+    --white: #FFFFFF;
+    --gray-50: #F5F6FA;
+    --slate-200: #E2E8F0;
+    --slate-600: #526176;
+    --slate-800: #1E293B;
+
+    /* Cores de feedback e prioridade */
+    --green-600: #16A34A;
+    --green-700: #15803D;
+    --amber-600: #D97706;
+    --amber-700: #B45309;
+    --red-50: #FEF2F2;
+    --red-600: #DC2626;
+    --red-700: #B91C1C;
+    --red-800: #991B1B;
+
+
+    /* Tokens Semânticos */
+
+    --color-primary: var(--violet-500);
+    --color-primary-hover: var(--violet-600);
+    --color-text-on-primary: var(--white);
+
+    /* Superfícies e textos */
+    --color-background: var(--gray-50);
+    --color-surface: var(--white);
+    --color-border: var(--slate-200);
+    --color-text-primary: var(--slate-800);
+    --color-text-secondary: var(--slate-600);
+
+    /* Feedback */
+    --color-success: var(--green-600);
+    --color-success-text: var(--green-700);
+    --color-warning: var(--amber-600);
+    --color-warning-text: var(--amber-700);
+    --color-danger: var(--red-600);
+    --color-danger-text: var(--red-800);
+    --color-danger-background: var(--red-50);
+
+    /* Prioridades das tarefas */
+    --color-priority-low: var(--green-700);
+    --color-priority-medium: var(--amber-600);
+    --color-priority-medium-text: var(--amber-700);
+    --color-priority-high: var(--red-700);
+
+
+    /* Sistema tipográfico */
+    --font-family: "Inter", Arial, sans-serif;
+    --font-size-sm: 12px;
+    --font-size-base: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 20px;
+    --font-size-xl: 28px;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+
+}

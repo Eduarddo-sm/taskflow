@@ -304,7 +304,7 @@ test("BS08: Retorno à listagem de boards", async () => {
   //Arrange + Act
   const buttonVoltar = screen.getByRole("button", { name: "Voltar" });
   await usuario.click(buttonVoltar);
-
+  
   const boardNameB = await screen.findByText(/Projeto TaskFlow/i);
 
   //Assert
