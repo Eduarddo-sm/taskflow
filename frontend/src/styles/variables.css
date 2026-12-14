@@ -1,0 +1,89 @@
+:root {
+  /* Cores de identidade */
+  --violet-500: #635bdb;
+  --violet-600: #5148c5;
+
+  /* Cores neutras */
+  --white: #ffffff;
+  --gray-50: #f5f6fa;
+  --slate-200: #e2e8f0;
+  --slate-600: #526176;
+  --slate-800: #1e293b;
+
+  /* Cores de feedback e prioridade */
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --red-50: #fef2f2;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+
+  /* Tokens Semânticos */
+
+  --color-primary: var(--violet-500);
+  --color-primary-hover: var(--violet-600);
+  --color-text-on-primary: var(--white);
+
+  /* Superfícies e textos */
+  --color-background: var(--gray-50);
+  --color-surface: var(--white);
+  --color-border: var(--slate-200);
+  --color-text-primary: var(--slate-800);
+  --color-text-secondary: var(--slate-600);
+
+  /* Feedback */
+  --color-success: var(--green-600);
+  --color-success-text: var(--green-700);
+  --color-warning: var(--amber-600);
+  --color-warning-text: var(--amber-700);
+  --color-danger: var(--red-600);
+  --color-danger-text: var(--red-800);
+  --color-danger-background: var(--red-50);
+
+  /* Prioridades das tarefas */
+  --color-priority-low: var(--green-700);
+  --color-priority-medium: var(--amber-600);
+  --color-priority-medium-text: var(--amber-700);
+  --color-priority-high: var(--red-700);
+
+  /* Sistema tipográfico */
+  --font-family: "Inter", Arial, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  /* Sistema de espaçamentos */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Bordas e arredondamentos */
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --border-width-sm: 1px;
+  --border-width-md: 2px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 10%);
+
+  /* transições */
+  --transition-default: 150ms ease;
+}
