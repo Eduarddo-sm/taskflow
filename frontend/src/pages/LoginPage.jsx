@@ -13,35 +13,64 @@ function LoginForm({ onLogin, mensagem }) {
   }
 
   return (
-    <>
-      <h1>TaskFlow</h1>
-      <div className="login-card">
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Digite seu email"
-            value={email}
-            onChange={(evento) => setEmail(evento.target.value)}
-          />
+    <main className="login-page">
+      <header className="login-brand">
+        <h1>Taskflow</h1>
+      </header>
 
-          <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="Digite sua senha"
-            value={password}
-            onChange={(evento) => setPassword(evento.target.value)}
-          />
+      <section className="login-card tf-surface">
+        <header className="login-heading">
+          <h2>Bem vindo de volta</h2>
+          <p>Acesse sua conta para continuar.</p>
+        </header>
 
-          <button type="submit">Entrar</button>
+        <form className="login-form" onSubmit={handleSubmit}>
+          <div className="login-field">
+            <label htmlFor="email" className="tf-label">
+              E-mail
+            </label>
+            <input
+              type="email"
+              className="tf-input"
+              id="email"
+              placeholder="Digite seu email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </div>
+
+          <div className="login-field">
+            <label htmlFor="password" className="tf-label">
+              Password
+            </label>
+
+            <input
+              type="text"
+              className="tf-input"
+              id="password"
+              placeholder="Digite sua senha"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </div>
+
+          <button className="tf-button tf-button-primary" type="submit">
+            Entrar
+          </button>
         </form>
-        <div className={`popup-login ${mensagem ? "active" : ""}`}>
+
+        <div
+          className={`popup-login ${mensagem ? "active" : ""}`}
+          role="status"
+        >
           <p>{mensagem}</p>
         </div>
-      </div>
-    </>
+      </section>
+
+      <footer className="login-footer">
+        TaskFlow - Organize. Colabore. Evolua.
+      </footer>
+    </main>
   );
 }
 
