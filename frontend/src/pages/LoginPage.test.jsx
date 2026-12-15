@@ -96,8 +96,8 @@ test("LG01: Deve renderizar o formulário de login", () => {
 
   
   const title = screen.getByRole("heading", {
-    name: "TaskFlow",
-    level: 1,
+    name: "Bem vindo de volta",
+    level: 2,
   });
   
   const { inputEmail, inputPassword, button } = localizarElementosLogin();

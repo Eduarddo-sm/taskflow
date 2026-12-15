@@ -1,75 +1,93 @@
-h1 {
-  text-align: center;
-}
 
-.login-card {
-  width: 350px;
-  margin: 0 auto;
-  background-color: rgb(29, 29, 32);
-  color: white;
-  padding: 100px 10px;
-  border-radius: 3px;
-}
 
-form {
+/* Estrutura da page */
+
+.login-page {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
   justify-content: center;
-  align-items: start;
-  font-size: 2.3rem;
-  padding: 0px 50px;
+  gap: var(--space-6);
+  padding: var(--space-6);
+} 
+
+
+/* visual */
+
+.login-brand h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
 }
 
-input {
+/* cartão de autenticação */
+.login-card {
   width: 100%;
-  outline: none;
-  border-radius: 2px;
-  border: 2px solid rgb(253, 253, 251);
-  padding: 5px;
-  color: #000;
-  transition: ease-in-out .3s all;
+  max-width: 400px;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-input:hover, input:focus{
-    border: 2px solid rgb(29, 29, 32);
+/* header */
+
+.login-heading h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
 }
 
-button {
-    align-self: flex-end;
-    padding: 3px 20px;
-    border-radius: 2px;
-    background-color: transparent;
-    border: 1px solid gray;
-    cursor: pointer;
-    transition: ease-in-out 0.3s all;
+.login-heading p {
+  margin: 0;
+  color: var(--color-text-secondary);
 }
 
-button:hover {
-    border: 1px solid rgb(253, 253, 251);
+
+/* formulario */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.login-form .tf-button {
+  width: 100%;
+}
+
+/* mensagem de autenticação */
 
 .popup-login {
   display: none;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  margin: 25px;
-  padding: 10px 25px;
-  background-color: #1D1D20;
-  border-radius: 4px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-danger-background);
+  color: var(--color-danger-text);
+  font-size: var(--font-size-sm);
 }
 
 .popup-login.active {
-  display: flex;
+  display: block;
 }
 
-.formularioCadastrarColuna {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  background-color: green;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.popup-login p {
+  margin: 0;
+}
+
+/* footer */
+
+.login-footer{
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
 }

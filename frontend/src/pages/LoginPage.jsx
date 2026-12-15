@@ -27,7 +27,7 @@ function LoginForm({ onLogin, mensagem }) {
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-field">
             <label htmlFor="email" className="tf-label">
-              E-mail
+              Email
             </label>
             <input
               type="email"
@@ -36,6 +36,7 @@ function LoginForm({ onLogin, mensagem }) {
               placeholder="Digite seu email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              autoComplete="username"
             />
           </div>
 
@@ -45,16 +46,17 @@ function LoginForm({ onLogin, mensagem }) {
             </label>
 
             <input
-              type="text"
+              type="password"
               className="tf-input"
               id="password"
               placeholder="Digite sua senha"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              autoComplete="current-password"
             />
           </div>
 
-          <button className="tf-button tf-button-primary" type="submit">
+          <button className="tf-button tf-button--primary" type="submit">
             Entrar
           </button>
         </form>
