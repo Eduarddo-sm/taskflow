@@ -1,0 +1,47 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Configurações globais */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+
+}
+
+/* Elemento raiz da aplicação React */
+#root {
+    min-height: 100vh;
+}
+
+/* Herança tipográfica */
+button, input, textarea, select {
+    font: inherit;
+}
+
+/* Elementos interativos */
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    outline: var(--border-width-md) solid var(--color-primary);
+    outline-offset: var(--space-1);
+    
+}
+
+/* Movimento reduzido */
+@media(prefers-reduced-motion: reduce){
+    :root{
+        --transition-default: 0ms ease;
+    }
+}
+

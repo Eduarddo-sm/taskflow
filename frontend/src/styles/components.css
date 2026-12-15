@@ -1,0 +1,111 @@
+/* Botões - estrutura base */
+.tf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  padding: var(--space-2) var(--space-4);
+  min-height: 40px;
+
+  border: var(--border-width-sm) solid transparent;
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+
+  transition:
+    background-color var(--transition-default),
+    border-color var(--transition-default);
+}
+
+/* Botão primário */
+
+.tf-button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.tf-button-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+/* Botão secundário */
+.tf-button-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.tf-button--secondary:hover:not(:disabled) {
+  background-color: var(--color-background);
+}
+
+/* Botão de ação destrutiva */
+.tf-button--danger {
+    background-color: var(--color-danger);
+    color: var(--color-text-on-primary);
+}
+
+.tf-button--danger:hover:not(:disabled){
+    background-color: var(--color-priority-high);
+}
+
+.tf-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Cmpos de formulário */
+
+.tf-input {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--sapace-3);
+
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+
+  border: var(--border-width-sm) solid var(--color-text-secondary);
+
+  border-radius: var(--radius-md);
+
+  transition: border-color var(--transition-default);
+}
+
+.tf-input::placeholder {
+  color: var(--color-text-secondary);
+
+}
+
+.tf-input:focus {
+  border-color: var(--color-primary);
+}
+
+.tf-input:focus-visible {
+
+  outline: var(--border-width-md) solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.tf-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Legendas dos campos */
+
+.tf-label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+/* Mensagens de erro */
+
+.tf-field-error {
+
+  color: var(--color-danger-text);
+  font-size: var(--font-size-sm);
+
+}
