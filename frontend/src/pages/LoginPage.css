@@ -1,5 +1,3 @@
-
-
 /* Estrutura da page */
 
 .login-page {
@@ -10,8 +8,7 @@
   justify-content: center;
   gap: var(--space-6);
   padding: var(--space-6);
-} 
-
+}
 
 /* visual */
 
@@ -46,7 +43,6 @@
   color: var(--color-text-secondary);
 }
 
-
 /* formulario */
 
 .login-form {
@@ -71,8 +67,6 @@
   display: none;
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  background-color: var(--color-danger-background);
-  color: var(--color-danger-text);
   font-size: var(--font-size-sm);
 }
 
@@ -80,13 +74,31 @@
   display: block;
 }
 
+.popup-login.failed {
+  background-color: var(--color-danger-background);
+  color: var(--color-danger-text);
+}
+
+.popup-login.success {
+  background-color: var(--color-success);
+  color: var(--color-success-text);
+}
+
 .popup-login p {
   margin: 0;
 }
 
+.auth-link {
+  background-color: transparent;
+  border: none;
+  text-decoration: underline;
+  color: var(--color-primary);
+  padding: 0;
+}
+
 /* footer */
 
-.login-footer{
+.login-footer {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   text-align: center;
