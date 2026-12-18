@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import BoardPage from "./BoardPage.jsx";
+import "./BoardsPage.css";
 
 function BoardsPage({ token }) {
   const [boards, setBoards] = useState([]);
@@ -20,7 +21,6 @@ function BoardsPage({ token }) {
 
       const dados = await response.json();
 
-      
       setBoards(dados);
     } catch (error) {
       console.log(error);
@@ -31,26 +31,50 @@ function BoardsPage({ token }) {
     buscarBoards();
   }, [token]);
 
-  function handleVoltar(){
-    setBoardSelecionado(null)
+  function handleVoltar() {
+    setBoardSelecionado(null);
   }
-  
 
   return (
     <>
       {boardSelecionado ? (
-        <BoardPage boardId={boardSelecionado} token={token} onVoltar={handleVoltar} />
+        <BoardPage
+          boardId={boardSelecionado}
+          token={token}
+          onVoltar={handleVoltar}
+        />
       ) : (
         <>
-          <h1>Bem vindo</h1>
-          {boards.map((item) => (
-            <div key={item.boardId}>
-              <p>{item.board.boardName}</p>
-              <button onClick={() => setBoardSelecionado(item.boardId)}>
-                Selecionar
-              </button>
-            </div>
-          ))}
+          <div className="boards-page">
+            <header className="boards-header">
+              <h1 className="boards-brand">TaskFlow</h1>
+            </header>
+
+            <main className="boards-content">
+              <section className="boards-heading">
+                <div>
+                  <h2>Meus projetos</h2>
+                  <p>Gerencie seus projetos</p>
+                </div>
+              </section>
+
+              <section className="boards-grid" aria-label="Meus projetos">
+                {boards.map((item) => (
+                  <article className="board-card tf-surface" key={item.boardId}>
+                    <h3>{item.board.boardName}</h3>
+
+                    <button
+                      type="button"
+                      className="tf-button tf-button--secondary"
+                      onClick={() => setBoardSelecionado(item.boardId)}
+                    >
+                      Abrir projeto
+                    </button>
+                  </article>
+                ))}
+              </section>
+            </main>
+          </div>
         </>
       )}
     </>
