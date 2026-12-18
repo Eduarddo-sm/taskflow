@@ -15,12 +15,12 @@ function LoginForm({ onLogin, mensagem, onCadastro }) {
   return (
     <main className="login-page">
       <header className="login-brand">
-        <h1>Taskflow</h1>
+        <h1>TaskFlow</h1>
       </header>
 
       <section className="login-card tf-surface">
         <header className="login-heading">
-          <h2>Bem vindo de volta</h2>
+          <h2>Bem-vindo de volta</h2>
           <p>Acesse sua conta para continuar.</p>
         </header>
 
@@ -42,7 +42,7 @@ function LoginForm({ onLogin, mensagem, onCadastro }) {
 
           <div className="login-field">
             <label htmlFor="password" className="tf-label">
-              Password
+              Senha
             </label>
 
             <input
@@ -85,8 +85,9 @@ function CadastroForm({ onCadastro, onCancelar, mensagem, carregando }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setconfirmPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [erroValidacao, setErroValidacao] = useState("");
+  const senhasDiferentes = confirmPassword !== "" && password !== confirmPassword;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -105,6 +106,10 @@ function CadastroForm({ onCadastro, onCancelar, mensagem, carregando }) {
     if (password.trim() === "") {
       setErroValidacao("Senha inválida");
       return;
+    }
+
+    if(password !== confirmPassword){
+      setErroValidacao("Senhas são diferentes");
     }
 
     onCadastro(name, email, password);
@@ -174,39 +179,42 @@ function CadastroForm({ onCadastro, onCancelar, mensagem, carregando }) {
             <input
               type="password"
               id="confirmPassword"
-              className="tf-input"
+              className={`tf-input`}
+              aria-invalid={senhasDiferentes}
               placeholder="Confirme sua senha"
               value={confirmPassword}
-              onChange={(event) => setconfirmPassword(event.target.value)}
+              onChange={(event) => setConfirmPassword(event.target.value)}
             />
+
+            {senhasDiferentes && (
+              <p className="tf-field-error">As senhas não coincidem.</p>
+            )}
           </div>
 
           <button
             className="tf-button tf-button--primary"
             disabled={password !== confirmPassword || carregando}
+            type="submit"
           >
             {carregando ? "Cadastrando..." : "Cadastrar"}
           </button>
           <button
             type="button"
             className="tf-button tf-button--secondary"
+            disabled={carregando}
             onClick={onCancelar}
           >
             Cancelar
           </button>
         </form>
 
-        {erroValidacao && (
-          <p className="tf-field-error" role="alert">
-            {erroValidacao}
-          </p>
-        )}
-
         <div
-          className={`popup-login ${mensagem.texto ? `active ${mensagem.tipo}` : ""}`}
+          className={`popup-login ${erroValidacao ?
+             "active failed" : mensagem.texto ? 
+             `active ${mensagem.tipo}` : ""}`}
           role="status"
         >
-          <p>{mensagem.texto}</p>
+          <p>{erroValidacao || mensagem.texto}</p>
         </div>
       </section>
     </div>
@@ -214,7 +222,7 @@ function CadastroForm({ onCadastro, onCancelar, mensagem, carregando }) {
 }
 
 function LoginPage() {
-  const [mensagem, setMensagem] = useState({});
+  const [mensagem, setMensagem] = useState({tipo: "", texto: ""});
   const [logado, setLogado] = useState(false);
   const [telaCadastro, setTelaCadastro] = useState(false);
   const [token, setToken] = useState("");
@@ -270,6 +278,8 @@ function LoginPage() {
 
   async function handleCadastro(userName, email, password) {
     setCarregando(true);
+    setMensagem({tipo: "", texto: ""});
+
     try {
       const response = await fetch(`http://localhost:3000/api/auth/register`, {
         method: "POST",
