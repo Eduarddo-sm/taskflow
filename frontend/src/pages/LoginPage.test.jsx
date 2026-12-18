@@ -17,7 +17,7 @@ function localizarElementosLogin() {
     inputEmail: screen.getByRole("textbox", {
       name: "Email",
     }),
-    inputPassword: screen.getByLabelText(/password/i),
+    inputPassword: screen.getByLabelText(/senha/i),
     button: screen.getByRole("button", {
       name: "Entrar",
     }),
@@ -96,7 +96,7 @@ test("LG01: Deve renderizar o formulário de login", () => {
 
   
   const title = screen.getByRole("heading", {
-    name: "Bem vindo de volta",
+    name: "Bem-vindo de volta",
     level: 2,
   });
   
